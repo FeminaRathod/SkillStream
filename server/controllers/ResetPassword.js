@@ -71,7 +71,6 @@ const ResetPassword = async (req, resp) => {
                 message: 'Token is required.'
             })
         }
-        console.log(token);
         const { password, confirmPassword } = req.body;
         if (password !== confirmPassword) {
             return resp.status(500).json({

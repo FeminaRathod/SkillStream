@@ -20,8 +20,7 @@ const MailSender = async (email, title, body) => {
                 rejectUnauthorized: false
             },
             connectionTimeout: 20000, // Increase to 20s for cloud starts
-            debug: true,              // Enable debug output in logs
-            logger: true              // Log every interaction
+            // Keep debug and logger off: they write whole emails, with OTPs and reset links, to the logs
         })
 
         console.log("Attempting to send email via port 465 to:", email);
