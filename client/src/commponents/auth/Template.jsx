@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import bgimage from "../../assets/Images/frame.png";
 import SignUpForm from "./SignupForm";
-import { FcGoogle } from "react-icons/fc";
 import { gsap } from "gsap";
 import LoginForm from "./LoginForm";
+import GoogleSignIn from "./GoogleSignIn";
 
 const Template = ({ title, des1, des2, formtype, imgmain }) => {
   const compRef = useRef(null);
@@ -75,30 +75,7 @@ const Template = ({ title, des1, des2, formtype, imgmain }) => {
             <SignUpForm />
           )}
 
-          {/* OR Divider */}
-          <div className="flex items-center my-6 gap-3">
-            <div className="flex-1 h-px bg-richblack-700" />
-            <p className="text-richblack-700 text-sm font-medium">OR</p>
-            <div className="flex-1 h-px bg-richblack-700" />
-          </div>
-
-          {/* Google Button */}
-          <button
-            className="
-              w-full
-              flex justify-center items-center gap-2
-              rounded-lg
-              border border-richblack-700
-              px-4 py-3
-              text-richblack-100
-              hover:bg-richblack-800
-              transition-all duration-200
-              active:scale-95
-            "
-          >
-            <FcGoogle className="text-xl" />
-            <span>Sign in with Google</span>
-          </button>
+          <GoogleSignIn formtype={formtype} />
         </div>
 
         {/* ===== IMAGE SECTION ===== */}
