@@ -30,7 +30,6 @@ const sendOtp = async (req, resp) => {
         resp.status(200).json({
             success: true,
             message: 'otp sent successfully',
-            otp,
         })
     } catch (e) {
         console.log("error occured while generating and storing otp", e);
@@ -76,8 +75,6 @@ const SignUp = async (req, resp) => {
         }
 
         const recentOtp = await Otp.find({ email }).sort({ createdAt: -1 }).limit(1);
-
-        console.log(recentOtp);
 
         if (recentOtp.length === 0) {
             return resp.status(400).json({

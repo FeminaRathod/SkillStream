@@ -59,4 +59,15 @@ const UserSchema =  new mongoose.Schema({
         required:true
     }]
 });
+// Remove private fields whenever a user is sent in a reply.
+// The server can still read them directly, e.g. user.password in Login.
+const hidePrivateFields = (doc, ret) => {
+    delete ret.password;
+    delete ret.token;
+    delete ret.resetPasswordExpires;
+    return ret;
+};
+UserSchema.set('toJSON', { transform: hidePrivateFields });
+UserSchema.set('toObject', { transform: hidePrivateFields });
+
 module.exports = mongoose.model('User' , UserSchema);
