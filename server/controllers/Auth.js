@@ -3,7 +3,7 @@ const User = require('../models/User');
 const otpGenerator = require('generate-otp')
 const bcrypt = require('bcrypt');
 const Profile = require('../models/Profile');
-const jwt = require('jsonwebtoken');
+const sendLoginReply = require('../utils/sendLoginReply');
 const MailSender = require('../utils/Mailsender');
 const { passwordUpdated } = require('../mail/templates/passwordUpdate');
 require('dotenv').config();
@@ -151,30 +151,8 @@ const Login = async (req, resp) => {
         const passInDatabase = Exist.password;
         if (await bcrypt.compare(password, passInDatabase)) {
 
-            const payload = {
-                email,
-                id: Exist._id,
-                role: Exist.accountType
-            }
-            //generate jwt token 
-
-            const token = jwt.sign(payload, process.env.JWT_SECRET, {
-                expiresIn: '8760h'
-            })
-            const user = Exist.toObject();
-
-            user.token = token;
-            user.password = undefined;
-            //create cookie and send response
-            resp.cookie("token", token, {
-                httpOnly: true,
-                expires: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
-            }).status(200).json({
-                success: true,
-                token,
-                user,
-                message: "Login Succesfull",
-            })
+            //create token, cookie and send response
+            return sendLoginReply(resp, Exist);
 
         } else {
             return resp.status(403).json({

@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const {sendOtp , SignUp , Login , ChangePassword} = require("../controllers/Auth");
+const {GoogleLogin} = require("../controllers/GoogleAuth");
 const {auth} = require("../middleware/auth");
 const {
   ResetPasswordToken,
@@ -13,6 +14,7 @@ const {
 
 router.post('/signup' , SignUp);
 router.post('/login' , Login);
+router.post('/google-login' , GoogleLogin);
 router.post('/sendotp' , sendOtp);
 router.post('/changepassword' , auth ,ChangePassword);
 

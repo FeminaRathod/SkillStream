@@ -30,6 +30,7 @@ export const instructorEndpoints = {
 // ==================== AUTH ENDPOINTS ====================
 export const auth = {
     AUTH_API: `${BASE_URL}/user/login`,
+    GOOGLE_LOGIN_API: `${BASE_URL}/user/google-login`,
     SIGNUP_API: `${BASE_URL}/user/signup`,
     SENDOTP_API: `${BASE_URL}/user/sendotp`,
     MAIL_SENDER_API: `${BASE_URL}/user/reset-password-token`,
