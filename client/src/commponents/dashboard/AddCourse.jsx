@@ -135,7 +135,8 @@ const AddCourse = () => {
              setCourseBuilder({
                 sections: course.courseContent.map(section => ({
                     ...section,
-                    subSections: section.subSection || [],
+                    id: section._id, // the builder finds sections and lectures by "id"
+                    subSections: (section.subSection || []).map(sub => ({ ...sub, id: sub._id })),
                 })),
              });
              setPublishSettings({

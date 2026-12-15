@@ -49,14 +49,17 @@ const UpdateSubSection = async (req, resp) => {
         const { subSectionId, title, timeDuration, description } = req.body;
         if (!subSectionId) return resp.status(403).json({ message: 'subsection id is required' });
 
+        // The edit form sends '0' when it does not know the length
+        const hasDuration = timeDuration && timeDuration !== '0';
+
         const subSection = await Subsection.findById(subSectionId);
         if (req.files && req.files.videoUpload) {
             const uploadedVideo = await imageUploder(req.files.videoUpload.tempFilePath, process.env.COURSE_THUMBNAIL_FOLDER_NAME);
             subSection.videoUrl = uploadedVideo.secure_url;
-            if (!timeDuration) subSection.timeDuration = `${Math.round(uploadedVideo.duration)}`;
+            if (!hasDuration) subSection.timeDuration = `${Math.round(uploadedVideo.duration)}`;
         }
 
-        if (timeDuration) subSection.timeDuration = timeDuration;
+        if (hasDuration) subSection.timeDuration = timeDuration;
         if (title) subSection.title = title;
         if (description) subSection.description = description;
 

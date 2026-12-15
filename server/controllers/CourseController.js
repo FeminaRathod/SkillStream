@@ -206,13 +206,16 @@ const EditCourse = async (req, res) => {
             }
         }
 
+        // The edit form sends "name" and "description", but the model stores them under these names
+        const modelFields = { name: 'courseName', description: 'courseDescription' };
+
         for (const key in updates) {
             if (Object.prototype.hasOwnProperty.call(updates, key)) {
                 if (key === "courseId" || key === "instructor") continue;
                 if (key === "tag" || key === "instructions") {
                     try { course[key] = JSON.parse(updates[key]) } catch (e) { course[key] = updates[key] }
                 } else {
-                    course[key] = updates[key]
+                    course[modelFields[key] || key] = updates[key]
                 }
             }
         }
